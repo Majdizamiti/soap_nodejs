@@ -63,6 +63,25 @@ const calculatorService = {
         const result = parseFloat(args.a) % parseFloat(args.b);
         console.log(`Modulo: ${args.a} % ${args.b} = ${result}`);
         return { result: result };
+      },
+
+      // Opération Puissance
+      Power: function(args) {
+        const a = parseFloat(args.a);
+        const b = parseFloat(args.b);
+        
+        if (a === 0 && b < 0) {
+          throw {
+            Fault: {
+              Code: { Value: 'POWER_ZERO_NEGATIVE' },
+              Reason: { Text: 'Puissance de zéro avec exposant négatif impossible' }
+            }
+          };
+        }
+        
+        const result = Math.pow(a, b);
+        console.log(`Power: ${a} ^ ${b} = ${result}`);
+        return { result: result };
       }
     }
   }

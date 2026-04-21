@@ -36,6 +36,22 @@ async function main() {
     const modResult = await client.ModuloAsync({ a: 10, b: 3 });
     console.log(`Modulo: 10 % 3 = ${modResult[0].result}`);
 
+    // Test Puissance (positif)
+    const powResult1 = await client.PowerAsync({ a: 2, b: 3 });
+    console.log(`Puissance: 2 ^ 3 = ${powResult1[0].result}`);
+
+    // Test Puissance (exposant négatif)
+    const powResult2 = await client.PowerAsync({ a: 5, b: -1 });
+    console.log(`Puissance: 5 ^ -1 = ${powResult2[0].result}`);
+
+    // Test Puissance (erreur: 0^-2)
+    console.log('\n--- Test erreur: Puissance de 0 avec exposant négatif ---');
+    try {
+      await client.PowerAsync({ a: 0, b: -2 });
+    } catch (error) {
+      console.log('❌ Erreur capturée:', error.root?.Envelope?.Body?.Fault?.Reason?.Text || error.message);
+    }
+
   } catch (error) {
     console.error('Erreur de connexion:', error.message);
   }
